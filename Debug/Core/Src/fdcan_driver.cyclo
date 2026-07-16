@@ -1,0 +1,2 @@
+../Core/Src/fdcan_driver.c:20:6:FDCAN_Driver_Init	1
+../Core/Src/fdcan_driver.c:28:16:FDCAN_Driver_SendFrame	5
