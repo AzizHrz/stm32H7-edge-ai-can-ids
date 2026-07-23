@@ -24,8 +24,11 @@
 /* USER CODE BEGIN Includes */
 #include "fdcan_driver.h"     /* must come before can_traffic / attack_injector */
 #include "can_traffic.h"
+#include "can_receiver.h"
 #include <string.h>
 #include <stdio.h>
+
+#include "can_ids_model.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -35,6 +38,13 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define CAN_NODE_MODE_SENDER   0U
+#define CAN_NODE_MODE_RECEIVER 1U
+
+#ifndef CAN_NODE_MODE
+#define CAN_NODE_MODE CAN_NODE_MODE_SENDER // or CAN_NODE_MODE_RECEIVER
+#endif
+
 static volatile uint8_t g_tick_flag  = 1;
 static uint32_t g_tick_count = 0;
 static uint8_t g_stream_active = 1; /* 1 = running, 0 = stopped */
@@ -200,7 +210,14 @@ int main(void)
   MX_USART3_UART_Init();
   MX_USB_OTG_HS_PCD_Init();
   /* USER CODE BEGIN 2 */
-  FDCAN_FilterTypeDef filter;
+#if (CAN_NODE_MODE == CAN_NODE_MODE_RECEIVER)
+    CAN_Receiver_ConfigFilters(&hfdcan1);
+    if (HAL_FDCAN_Start(&hfdcan1) != HAL_OK)
+    {
+        Error_Handler();
+    }
+#else
+    FDCAN_FilterTypeDef filter;
     filter.IdType       = FDCAN_STANDARD_ID;
     filter.FilterIndex  = 0;
     filter.FilterType   = FDCAN_FILTER_RANGE;
@@ -211,13 +228,22 @@ int main(void)
     if (HAL_FDCAN_ConfigFilter(&hfdcan1, &filter) != HAL_OK)
     {
         Error_Handler();
-      }
+    }
 
-    HAL_FDCAN_Start(&hfdcan1);
+    if (HAL_FDCAN_Start(&hfdcan1) != HAL_OK)
+    {
+        Error_Handler();
+    }
 
     FDCAN_Driver_Init(&hfdcan1);
+#endif
+
     App_Init();
+#if (CAN_NODE_MODE == CAN_NODE_MODE_RECEIVER)
+    CAN_Receiver_Init();
+#else
     CAN_Traffic_Init();
+#endif
     HAL_TIM_Base_Start_IT(&htim5);
   /* USER CODE END 2 */
 
@@ -628,7 +654,11 @@ static void MX_FDCAN1_Init(void)
   hfdcan1.Instance = FDCAN1;
   hfdcan1.Init.FrameFormat = FDCAN_FRAME_CLASSIC;
   hfdcan1.Init.Mode = FDCAN_MODE_NORMAL;
+#if (CAN_NODE_MODE == CAN_NODE_MODE_RECEIVER)
+  hfdcan1.Init.AutoRetransmission = DISABLE;
+#else
   hfdcan1.Init.AutoRetransmission = ENABLE;
+#endif
   hfdcan1.Init.TransmitPause = DISABLE;
   hfdcan1.Init.ProtocolException = DISABLE;
   hfdcan1.Init.NominalPrescaler = 20;
@@ -640,7 +670,11 @@ static void MX_FDCAN1_Init(void)
   hfdcan1.Init.DataTimeSeg1 = 1;
   hfdcan1.Init.DataTimeSeg2 = 1;
   hfdcan1.Init.MessageRAMOffset = 0;
+#if (CAN_NODE_MODE == CAN_NODE_MODE_RECEIVER)
+  hfdcan1.Init.StdFiltersNbr = 9;
+#else
   hfdcan1.Init.StdFiltersNbr = 1;
+#endif
   hfdcan1.Init.ExtFiltersNbr = 0;
   hfdcan1.Init.RxFifo0ElmtsNbr = 8;
   hfdcan1.Init.RxFifo0ElmtSize = FDCAN_DATA_BYTES_8;
@@ -1548,6 +1582,11 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 static void App_Init(void)
 {
+#if (CAN_NODE_MODE == CAN_NODE_MODE_RECEIVER)
+    CAN_Receiver_Init();
+#else
+    CAN_Traffic_Init();
+#endif
 }
 
 /**
@@ -1557,6 +1596,52 @@ static void App_Tick(void)
 {
     g_tick_count++;
 
+#if (CAN_NODE_MODE == CAN_NODE_MODE_RECEIVER)
+    CAN_Receiver_Poll();
+
+    if (g_tick_count % 100U == 0U)
+    {
+        CAN_Receiver_SecondTick();
+
+        const CanVehicleState *state = CAN_Receiver_GetState();
+        const CanSignalStat   *stats = CAN_Receiver_GetStats();
+        uint32_t uptime_s = g_tick_count / 100U;
+
+        bool all_stale = true;
+        for (uint8_t i = 0; i < 9U; i++)
+        {
+            if (!stats[i].stale)
+            {
+                all_stale = false;
+                break;
+            }
+        }
+
+        if (!all_stale && state->ever_received)
+        {
+            char buf[160];
+            int len = snprintf(buf, sizeof(buf),
+                "[%5lus] RX: rpm=%4u spd=%3u gear=%u coolant=%3d throttle=%3u fuel=%u brake=%3u\r\n",
+                (unsigned long)uptime_s,
+                (unsigned)state->rpm,
+                (unsigned)state->speed_kmh,
+                (unsigned)state->gear,
+                (int)state->coolant_c,
+                (unsigned)state->throttle_pct,
+                (unsigned)state->fuel_above_50,
+                (unsigned)state->brake);
+            HAL_UART_Transmit(&huart3, (uint8_t *)buf, (uint16_t)len, 10);
+        }
+        else
+        {
+            char buf[96];
+            int len = snprintf(buf, sizeof(buf),
+                "[%5lus] RX WAITING: No approved frames from IDS software...\r\n",
+                (unsigned long)uptime_s);
+            HAL_UART_Transmit(&huart3, (uint8_t *)buf, (uint16_t)len, 10);
+        }
+    }
+#else
     /* Debounce: check if button is pressed (transition from 0 to 1) */
     uint8_t current_btn_state = (HAL_GPIO_ReadPin(Blue_button_B2_used_for_wakeup_GPIO_Port, Blue_button_B2_used_for_wakeup_Pin) == GPIO_PIN_SET);
     if (current_btn_state && !last_btn_state)
@@ -1585,6 +1670,7 @@ static void App_Tick(void)
     {
         App_PrintStatus();
     }
+#endif
 }
 
 /**

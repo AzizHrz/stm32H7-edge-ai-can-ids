@@ -1,3 +1,5 @@
+"./Core/Src/can_ids_model.o"
+"./Core/Src/can_receiver.o"
 "./Core/Src/can_traffic.o"
 "./Core/Src/fdcan_driver.o"
 "./Core/Src/main.o"

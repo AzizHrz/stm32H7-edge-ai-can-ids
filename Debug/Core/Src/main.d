@@ -54,7 +54,8 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pcd_ex.h \
  ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hcd.h \
  ../Core/Inc/fdcan_driver.h ../Core/Inc/can_traffic.h \
- ../Core/Inc/fdcan_driver.h
+ ../Core/Inc/fdcan_driver.h ../Core/Inc/can_receiver.h ../Core/Inc/main.h \
+ ../Core/Inc/can_traffic.h ../Core/Inc/can_ids_model.h
 ../Core/Inc/main.h:
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h:
 ../Core/Inc/stm32h7xx_hal_conf.h:
@@ -113,3 +114,7 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Core/Inc/fdcan_driver.h:
 ../Core/Inc/can_traffic.h:
 ../Core/Inc/fdcan_driver.h:
+../Core/Inc/can_receiver.h:
+../Core/Inc/main.h:
+../Core/Inc/can_traffic.h:
+../Core/Inc/can_ids_model.h:
