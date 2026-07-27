@@ -1,0 +1,99 @@
+# ============================================================
+# STM32CubeIDE / STM32CubeMX
+# ============================================================
+
+# Build directories
+Debug/
+Release/
+Debug*/
+Release*/
+
+# Object and dependency files
+*.o
+*.d
+*.su
+
+# Executables and images
+*.elf
+*.axf
+*.bin
+*.hex
+*.map
+*.list
+*.srec
+
+# Linker output
+*.lst
+
+# Static libraries
+*.a
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# ============================================================
+# Eclipse / STM32CubeIDE
+# ============================================================
+
+.metadata/
+
+# CDT generated files
+.settings/language.settings.xml
+
+# User-specific launch configurations
+*.launch
+
+# Automatically generated cache
+.cache/
+
+# ============================================================
+# Operating System
+# ============================================================
+
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# Editor
+# ============================================================
+
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+.idea/
+
+# Vim
+*.swp
+*.swo
+
+# ============================================================
+# CMake (if ever used)
+# ============================================================
+
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+Makefile
+
+# ============================================================
+# Python (if helper scripts exist)
+# ============================================================
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ============================================================
+# Keep important STM32 files
+# ============================================================
+
+!.project
+!.cproject
+!.ioc

@@ -42,7 +42,8 @@
 #define CAN_NODE_MODE_RECEIVER 1U
 
 #ifndef CAN_NODE_MODE
-#define CAN_NODE_MODE CAN_NODE_MODE_SENDER // or CAN_NODE_MODE_RECEIVER
+#define CAN_NODE_MODE CAN_NODE_MODE_RECEIVER // or CAN_NODE_MODE_SENDER
+//#define CAN_NODE_MODE  CAN_NODE_MODE_SENDER
 #endif
 
 static volatile uint8_t g_tick_flag  = 1;

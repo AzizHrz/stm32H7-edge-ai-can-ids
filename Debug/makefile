@@ -61,7 +61,7 @@ main-build: test_client_normal.elf secondary-outputs
 
 # Tool invocations
 test_client_normal.elf test_client_normal.map: $(OBJS) $(USER_OBJS) /home/primaryos/Documents/ACTIA_project/BAHA/tochdli/v2x-cybersecurity-stm-code/test_client_normal/STM32H735IGKX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "test_client_normal.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"/home/primaryos/Documents/ACTIA_project/BAHA/tochdli/v2x-cybersecurity-stm-code/test_client_normal/STM32H735IGKX_FLASH.ld" --specs=nosys.specs -Wl,-Map="test_client_normal.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+	arm-none-eabi-gcc -o "test_client_normal.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m7 -T"/home/primaryos/Documents/ACTIA_project/BAHA/tochdli/v2x-cybersecurity-stm-code/test_client_normal/STM32H735IGKX_FLASH.ld" --specs=nosys.specs -Wl,-Map="test_client_normal.map" -Wl,--gc-sections -static -u _printf_float --specs=nano.specs -mfpu=fpv5-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

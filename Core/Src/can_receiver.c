@@ -113,15 +113,27 @@ static void on_can_frame(uint32_t can_id, const uint8_t data[8], float now_secon
         }
     }
 
-    g_model_log_count++;
+    //change it as a percentage
+    int percent = (int)(output[best_class] * 100.0f);
     if (g_model_log_count % 10U == 0U) {
         char buf[120];
-        int len = snprintf(buf, sizeof(buf),
-            "[IDS] best=%s conf=%.3f\r\n",
-            g_class_names[best_class],
-            output[best_class]);
+        int len =     snprintf(buf, sizeof(buf),
+                "[IDS] attack=%s conf=%d%%\r\n",
+                g_class_names[best_class],
+                percent);
         HAL_UART_Transmit(&huart3, (uint8_t *)buf, (uint16_t)len, 10U);
     }
+//
+
+    g_model_log_count++;
+//    if (g_model_log_count % 10U == 0U) {
+//        char buf[120];
+//        int len = snprintf(buf, sizeof(buf),
+//            "[IDS] best=%s conf=%.3f\r\n",
+//            g_class_names[best_class],
+//            output[best_class]);
+//        HAL_UART_Transmit(&huart3, (uint8_t *)buf, (uint16_t)len, 10U);
+//    }
 }
 
 static int8_t stat_index(uint32_t id)
