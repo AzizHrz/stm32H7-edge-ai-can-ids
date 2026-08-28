@@ -1,7 +1,0 @@
-../Core/Src/can_traffic.c:44:16:lerp	2
-../Core/Src/can_traffic.c:53:6:CAN_Traffic_Init	1
-../Core/Src/can_traffic.c:72:6:CAN_Traffic_UpdateState	21
-../Core/Src/can_traffic.c:169:6:CAN_Traffic_EncodeRPM	1
-../Core/Src/can_traffic.c:176:10:CAN_Traffic_DecodeRPM	1
-../Core/Src/can_traffic.c:197:6:CAN_Traffic_SendNormalFrames	5
-../Core/Src/can_traffic.c:320:21:CAN_Traffic_GetState	1

@@ -1,99 +1,122 @@
 # ============================================================
-# STM32CubeIDE / STM32CubeMX
+# Project-specific
 # ============================================================
 
-# Build directories
-Debug/
-Release/
-Debug*/
-Release*/
+/documentation/
+/can-ids-hrz.ipynb
 
-# Object and dependency files
-*.o
-*.d
-*.su
-
-# Executables and images
-*.elf
-*.axf
-*.bin
-*.hex
-*.map
-*.list
-*.srec
-
-# Linker output
-*.lst
-
-# Static libraries
-*.a
-
-# Temporary files
-*.tmp
-*.bak
-*.log
 
 # ============================================================
-# Eclipse / STM32CubeIDE
+# STM32CubeIDE / Eclipse
 # ============================================================
 
 .metadata/
+.recommenders/
 
-# CDT generated files
-.settings/language.settings.xml
+# Keep .project and .cproject tracked
+**/.settings/
 
-# User-specific launch configurations
-*.launch
+# Build directories
+**/Debug/
+**/Release/
+**/build/
+**/Build/
 
-# Automatically generated cache
-.cache/
+# IDE temporary files
+**/.cache/
+**/*.launch
+
 
 # ============================================================
-# Operating System
+# STM32 / ARM Compiled & Generated Files
+# ============================================================
+
+# Object files
+**/*.o
+**/*.obj
+
+# Dependency / preprocessed files
+**/*.d
+**/*.i
+
+# Executables / firmware
+**/*.elf
+**/*.hex
+**/*.bin
+**/*.out
+
+# Assembly / linker outputs
+**/*.srec
+**/*.map
+**/*.lst
+
+# Static libraries
+**/*.a
+**/*.lib
+
+# Other compiled binaries
+**/*.exe
+
+
+# ============================================================
+# STM32CubeMX Temporary Files
+# ============================================================
+
+**/*.bak
+**/*.tmp
+**/*.user
+**/*.userprefs
+
+
+# ============================================================
+# General Development
 # ============================================================
 
 .DS_Store
 Thumbs.db
 
-# ============================================================
-# Editor
-# ============================================================
-
-.vscode/
-!.vscode/extensions.json
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-
-.idea/
-
-# Vim
 *.swp
 *.swo
+*~
 
-# ============================================================
-# CMake (if ever used)
-# ============================================================
-
-CMakeFiles/
-CMakeCache.txt
-cmake_install.cmake
-compile_commands.json
-Makefile
-
-# ============================================================
-# Python (if helper scripts exist)
-# ============================================================
+.vscode/
 
 __pycache__/
-*.pyc
+*.py[cod]
+
+.ipynb_checkpoints/
+
+
+# ============================================================
+# Python / AI Development
+# ============================================================
+
 .venv/
 venv/
+env/
+ENV/
+
+*.egg-info/
+dist/
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+*.log
+
 
 # ============================================================
-# Keep important STM32 files
+# Large Generated Data
 # ============================================================
 
-!.project
-!.cproject
-!.ioc
+*.parquet
+*.pkl
+*.pickle
+*.npy
+*.npz
+
+runs/
+wandb/
+mlruns/
+checkpoints/
